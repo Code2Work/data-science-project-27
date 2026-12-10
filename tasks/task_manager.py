@@ -147,13 +147,18 @@ def run_pipeline():
     3. scale_features
     4. train_knn_model (k=5)
     5. evaluate_model
+    6. find_best_k (k_values=[1, 3, 5, 7, 10])
+    7. predict_species ([5.1, 3.5, 1.4, 0.2] ölçümleri için)
 
     Returns:
         dict: {
-            'accuracy': float,
+            'test_accuracy': float (k=5 modelin test accuracy'si),
             'confusion_matrix': numpy array,
             'feature_names': list,
-            'target_names': list
+            'target_names': list,
+            'best_k': int (find_best_k'nın bulduğu k),
+            'best_k_accuracy': float (o k'nın accuracy'si),
+            'sample_prediction': str (örnek ölçümün tahmin edilen türü)
         }
     """
     pass
@@ -162,5 +167,5 @@ def run_pipeline():
 if __name__ == "__main__":
     result = run_pipeline()
     print("📊 Pipeline Sonuçları:")
-    print(f"  Accuracy: {result['accuracy']:.2%}")
+    print(f"  Test Accuracy: {result['test_accuracy']:.2%}")
     print(f"  Confusion Matrix:\n{result['confusion_matrix']}")
